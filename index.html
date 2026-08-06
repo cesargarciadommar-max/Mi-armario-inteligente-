@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <title>Mi Armario Inteligente</title>
+  <meta name="description" content="Combina tus prendas por estilo usando tus propias fotos." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">TU ESTILO, TU ARMARIO</span>
+        <h1>Mi Armario Inteligente</h1>
+        <p>Sube fotos de tus prendas, organízalas y crea combinaciones según la ocasión.</p>
+      </div>
+      <div class="stats"><strong id="item-count">0</strong><span>prendas guardadas</span></div>
+    </section>
+
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section class="grid two-columns">
+      <form class="panel" id="garment-form">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Agregar prenda</h2></div></div>
+        <label class="upload-box" id="upload-box">
+          <div id="upload-placeholder"><span class="upload-icon">＋</span><b>Seleccionar foto</b><small>JPG, PNG o WEBP · máximo 4 MB</small></div>
+          <img id="photo-preview" class="hidden" alt="Vista previa" />
+          <input id="photo-input" type="file" accept="image/*" />
+        </label>
+        <label>Nombre opcional<input id="name" placeholder="Ej. Camisa blanca" /></label>
+        <div class="form-grid">
+          <label>Tipo<select id="type"></select></label>
+          <label>Estilo<select id="style"></select></label>
+        </div>
+        <label>Color principal<select id="color"></select></label>
+        <button class="primary" type="submit">Guardar en mi armario</button>
+      </form>
+
+      <section class="panel outfit-panel">
+        <div class="panel-heading"><div><span class="step">02</span><h2>Crear combinación</h2></div></div>
+        <label>¿Qué estilo quieres usar?<select id="selected-style"></select></label>
+        <button class="primary" id="generate-outfit" type="button">Generar outfit</button>
+        <div class="outfit-grid" id="outfit-grid">
+          <div class="empty-state"><span>✦</span><p>Tu combinación aparecerá aquí.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="wardrobe-section">
+      <div class="section-title">
+        <div><span class="step">03</span><h2>Mi armario</h2></div>
+        <div class="category-counts" id="category-counts"></div>
+      </div>
+      <div id="wardrobe"></div>
+    </section>
+
+    <footer>Las fotos se guardan únicamente en este dispositivo mediante el almacenamiento del navegador.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
