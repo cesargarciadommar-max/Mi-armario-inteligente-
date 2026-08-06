@@ -3,27 +3,73 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f2ea" />
-  <title>Mi Armario Inteligente</title>
-  <meta name="description" content="Combina tus prendas por estilo usando tus propias fotos." />
+  <meta name="theme-color" content="#f4efe6" />
+  <title>Mi Armario Inteligente 2.0</title>
+  <meta name="description" content="Organiza tus prendas, crea outfits y recibe recomendaciones según tu estilo y tipo de cuerpo." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main>
     <section class="hero">
       <div>
-        <span class="eyebrow">TU ESTILO, TU ARMARIO</span>
+        <span class="eyebrow">VERSIÓN 2.0 · ESTILO PERSONALIZADO</span>
         <h1>Mi Armario Inteligente</h1>
-        <p>Sube fotos de tus prendas, organízalas y crea combinaciones según la ocasión.</p>
+        <p>Combina tus prendas y descubre cuáles favorecen más tu silueta, estatura, estilo y ocasión.</p>
       </div>
       <div class="stats"><strong id="item-count">0</strong><span>prendas guardadas</span></div>
     </section>
 
-    <div id="notice" class="notice hidden" role="status"></div>
+    <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+    <section class="profile-panel">
+      <div class="section-title compact">
+        <div><span class="step">01</span><h2>Mi perfil corporal</h2></div>
+        <span id="profile-status" class="status-pill">Sin configurar</span>
+      </div>
+      <p class="intro">Estos datos se usan únicamente para mejorar las recomendaciones. Puedes elegir “Prefiero no definirlo” y usar solo tus objetivos personales.</p>
+      <form id="profile-form" class="profile-grid">
+        <label>Tipo de cuerpo
+          <select id="body-type">
+            <option value="neutral">Prefiero no definirlo</option>
+            <option value="rectangle">Rectangular</option>
+            <option value="triangle">Triangular</option>
+            <option value="inverted">Triángulo invertido</option>
+            <option value="oval">Ovalado</option>
+            <option value="hourglass">Reloj de arena</option>
+          </select>
+        </label>
+        <label>Estatura
+          <select id="height-profile">
+            <option value="average">Media</option>
+            <option value="short">Baja</option>
+            <option value="tall">Alta</option>
+          </select>
+        </label>
+        <label>Objetivo principal
+          <select id="goal">
+            <option value="balance">Equilibrar proporciones</option>
+            <option value="lengthen">Estilizar la figura</option>
+            <option value="define">Definir la silueta</option>
+            <option value="soften">Suavizar volúmenes</option>
+            <option value="highlight-top">Resaltar parte superior</option>
+            <option value="highlight-bottom">Resaltar parte inferior</option>
+          </select>
+        </label>
+        <label>Preferencia de ajuste
+          <select id="fit-preference">
+            <option value="balanced">Equilibrado</option>
+            <option value="fitted">Más ajustado</option>
+            <option value="relaxed">Más holgado</option>
+          </select>
+        </label>
+        <button class="primary profile-save" type="submit">Guardar perfil</button>
+      </form>
+      <div id="profile-advice" class="advice-box"></div>
+    </section>
 
     <section class="grid two-columns">
       <form class="panel" id="garment-form">
-        <div class="panel-heading"><div><span class="step">01</span><h2>Agregar prenda</h2></div></div>
+        <div class="panel-heading"><div><span class="step">02</span><h2>Agregar prenda</h2></div></div>
         <label class="upload-box" id="upload-box">
           <div id="upload-placeholder"><span class="upload-icon">＋</span><b>Seleccionar foto</b><small>JPG, PNG o WEBP · máximo 4 MB</small></div>
           <img id="photo-preview" class="hidden" alt="Vista previa" />
@@ -34,29 +80,42 @@
           <label>Tipo<select id="type"></select></label>
           <label>Estilo<select id="style"></select></label>
         </div>
-        <label>Color principal<select id="color"></select></label>
+        <div class="form-grid">
+          <label>Color principal<select id="color"></select></label>
+          <label>Corte o forma<select id="shape"></select></label>
+        </div>
+        <label>Detalles que aporta la prenda<select id="feature"></select></label>
         <button class="primary" type="submit">Guardar en mi armario</button>
       </form>
 
       <section class="panel outfit-panel">
-        <div class="panel-heading"><div><span class="step">02</span><h2>Crear combinación</h2></div></div>
-        <label>¿Qué estilo quieres usar?<select id="selected-style"></select></label>
-        <button class="primary" id="generate-outfit" type="button">Generar outfit</button>
+        <div class="panel-heading"><div><span class="step">03</span><h2>Crear combinación</h2></div></div>
+        <div class="form-grid">
+          <label>Estilo deseado<select id="selected-style"></select></label>
+          <label>Ocasión<select id="occasion"></select></label>
+        </div>
+        <button class="primary" id="generate-outfit" type="button">Generar outfit favorecedor</button>
+        <div id="outfit-summary" class="outfit-summary hidden"></div>
         <div class="outfit-grid" id="outfit-grid">
-          <div class="empty-state"><span>✦</span><p>Tu combinación aparecerá aquí.</p></div>
+          <div class="empty-state"><span>✦</span><p>Tu combinación personalizada aparecerá aquí.</p></div>
         </div>
       </section>
     </section>
 
+    <section class="recommendations-section">
+      <div class="section-title"><div><span class="step">04</span><h2>Prendas que te favorecen</h2></div></div>
+      <div id="recommendations" class="recommendation-grid"></div>
+    </section>
+
     <section class="wardrobe-section">
       <div class="section-title">
-        <div><span class="step">03</span><h2>Mi armario</h2></div>
+        <div><span class="step">05</span><h2>Mi armario</h2></div>
         <div class="category-counts" id="category-counts"></div>
       </div>
       <div id="wardrobe"></div>
     </section>
 
-    <footer>Las fotos se guardan únicamente en este dispositivo mediante el almacenamiento del navegador.</footer>
+    <footer>Las fotos y el perfil se guardan únicamente en este dispositivo mediante el almacenamiento del navegador.</footer>
   </main>
   <script src="app.js"></script>
 </body>

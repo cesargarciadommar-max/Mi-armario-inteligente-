@@ -1,30 +1,22 @@
-# Mi Armario Inteligente
+# Mi Armario Inteligente 2.0
 
-App web para subir fotos de prendas, clasificarlas por tipo, color y estilo, y generar outfits compatibles.
+Aplicación web estática para organizar prendas mediante fotos, generar outfits y recomendar cortes que favorezcan el perfil corporal y las preferencias de cada persona.
+
+## Novedades de la versión 2.0
+- Perfil corporal opcional y respetuoso.
+- Tipos de cuerpo: rectangular, triangular, triángulo invertido, ovalado y reloj de arena.
+- Alternativa “Prefiero no definirlo”.
+- Recomendaciones según estatura, objetivo visual y ajuste preferido.
+- Clasificación adicional de corte y detalles de cada prenda.
+- Generador de outfits según estilo, ocasión, colores y afinidad corporal.
+- Compatibilidad con vestidos y enterizos.
+- Migración automática de las prendas guardadas en la versión 1.0.
 
 ## Publicar en Vercel
+1. Sube `index.html`, `app.js`, `styles.css`, `vercel.json` y `README.md` a la raíz del repositorio de GitHub.
+2. En Vercel selecciona **Add New → Project**.
+3. Importa el repositorio.
+4. Pulsa **Deploy**. No requiere instalación ni comando de compilación.
 
-### Método sencillo
-1. Descomprime el archivo ZIP.
-2. Crea una cuenta o entra a Vercel.
-3. Crea un proyecto nuevo y sube esta carpeta mediante un repositorio de GitHub.
-4. Vercel la detectará como sitio estático. No requiere comando de compilación.
-5. Pulsa **Deploy**.
-
-### Usando Vercel CLI
-```bash
-npm install -g vercel
-cd closet-style-app
-vercel --prod
-```
-
-## Funciones incluidas
-- Carga de fotos desde teléfono o computador.
-- Clasificación por categoría, estilo y color.
-- Generación de outfit con parte superior, parte inferior y calzado.
-- Inclusión opcional de chaqueta y accesorio.
-- Diseño adaptable a celular.
-- Guardado local y privado en el navegador.
-
-## Limitación de esta versión
-Las prendas se guardan solo en el dispositivo y navegador actual. Para cuentas, sincronización y reconocimiento automático por IA se necesita agregar una base de datos y un servicio de visión.
+## Privacidad
+Las fotos y preferencias se guardan únicamente en el navegador mediante `localStorage`. No se envían a servidores externos.
